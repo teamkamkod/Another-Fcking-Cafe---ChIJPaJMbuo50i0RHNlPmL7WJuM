@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Another Fcking Cafe — kafe — Bali</title>
+  <meta name="description" content="Nikmati suasana santai dan kopi Bali terbaik di Another Fcking Cafe, kafe lokal di Badung, Bali." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #FFB347;
+      --secondary: #4ECDC4;
+      --background: #FFF7ED;
+      --text: #2D2A26;
+      --cta: #FF7043;
+      --radius: 12px;
+      --font-heading: 'Quicksand', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --section-padding: 96px 24px;
+      --section-padding-mobile: 48px 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== URGENCY BANNER ===== */
+    #urgency-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #48DCB1;
+      color: #fff;
+      padding: 10px 20px;
+      font-family: var(--font-heading);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    #urgency-banner span { font-size: 0.88rem; font-weight: 600; text-align: center; }
+    #countdown { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; }
+    #urgency-cta {
+      background: #FC814A;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
+    }
+    #urgency-cta:hover { opacity: 0.88; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255,247,237,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,179,71,0.2);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: var(--background);
+      border-bottom: 1px solid rgba(255,179,71,0.2);
+      z-index: 899;
+      padding: 16px 24px 24px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--primary); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+    .hero-badge-img {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.78rem;
+      font-family: var(--font-body);
+      padding: 6px 12px;
+      border-radius: 8px;
+      z-index: 3;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px 16px;
+      max-width: 640px;
+      animation: fadeInUp 0.8s ease both;
+    }
+    .hero-content h1 {
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 28px;
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.8);
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: translateY(-1px); }
+    .hero-purchase-link {
+      display: block;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.80);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .hero-purchase-link:hover { color: #fff; }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: var(--section-padding); }
+    .section-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .section-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 640px;
+    }
+    .fade-in-obs {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-obs.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== ABOUT ===== */
+    #tentang-kafe { background: #fff; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .about-text .section-body { max-width: 100%; }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+    .rating-badge .stars { color: #fff; letter-spacing: 1px; }
+    .rating-badge .count { font-weight: 400; font-size: 0.85rem; opacity: 0.9; }
+
+    /* ===== MENU ===== */
+    #menu-unggulan { background: var(--background); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-top: 4px solid var(--primary);
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+    .menu-card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .menu-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .menu-card p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== REVIEWS ===== */
+    #testimoni-pelanggan { background: #fff; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .review-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .review-stars { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .review-text {
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .review-author {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .review-quote {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 3rem;
+      color: var(--primary);
+      opacity: 0.15;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* ===== GALLERY ===== */
+    #galeri-foto { background: var(--background); }
+    .gallery-caption {
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      color: #666;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ===== HOURS & LOCATION ===== */
+    #lokasi-dan-jam-buka { background: #fff; }
+    .hours-location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .hours-table tr { border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .hours-table td { padding: 10px 8px; }
+    .hours-table td:first-child { font-weight: 700; color: var(--text); width: 50%; }
+    .hours-table td:last-child { color: #555; }
+    .today-row td { color: var(--cta) !important; }
+    .contact-info { margin-top: 24px; }
+    .contact-info p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .contact-info a { color: var(--secondary); text-decoration: none; }
+    .contact-info a:hover { text-decoration: underline; }
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
+    }
+
+    /* ===== TRUST SIGNALS ===== */
+    #ajakan-bergabung { background: var(--background); }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto 48px;
+    }
+    .trust-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .trust-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .trust-card h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .trust-card p {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-form-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .contact-instruction {
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      color: #666;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--background);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.85);
+      padding: 48px 24px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto 32px;
+    }
+    .footer-brand h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-info h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .footer-info p, .footer-info a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      text-decoration: none;
+      display: block;
+    }
+    .footer-info a:hover { color: var(--primary); }
+    .footer-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,179,71,0.15);
+      border: 1px solid rgba(255,179,71,0.3);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      margin-top: 10px;
+    }
+    .footer-rating .stars { color: var(--primary); font-size: 0.9rem; }
+    .footer-rating span { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ===== PURCHASE MODAL ===== */
+    #purchase-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      animation: fadeIn 0.2s ease both;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+    }
+    .modal-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .modal-body {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    #modal-cta-buy {
+      display: block;
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: opacity 0.2s;
+    }
+    #modal-cta-buy:hover { opacity: 0.9; }
+    #modal-cta-sales {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.97rem;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    #modal-cta-sales:hover { background: rgba(255,179,71,0.08); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .hours-location-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (min-width: 1024px) {
+      .menu-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 767px) {
+      section { padding: var(--section-padding-mobile); }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 24px 16px; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+      .about-img-wrap img { max-height: 240px; }
+      .contact-form-wrap { padding: 24px 16px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- URGENCY BANNER -->
+  <div id="urgency-banner">
+    <span>⏳ Website ini akan segera kedaluwarsa — amankan sekarang!</span>
+    <span id="countdown">00d 00h 00m 00s</span>
+    <button id="urgency-cta" onclick="window.showModal()">Dapatkan Website Ini</button>
+  </div>
+
+  <!-- PURCHASE MODAL -->
+  <div id="purchase-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="hideModal()">×</button>
+      <div class="modal-title">Website Ini Tersedia untuk Dibeli 🎉</div>
+      <div class="modal-body">
+        Formulir kontak ini akan aktif setelah Anda memiliki website ini. Dapatkan website profesional untuk Another Fcking Cafe dan mulai terima pesan dari pelanggan secara langsung!
+      </div>
+      <button id="modal-cta-buy">Saya ingin website ini</button>
+      <a id="modal-cta-sales" href="mailto:team@kamkod.com?subject=Website%20Another%20Fcking%20Cafe%20%E2%80%94%20ChIJPaJMbuo50i0RHNlPmL7WJuM" target="_blank">Bicara dengan Tim Sales</a>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Another Fcking Cafe</a>
+    <ul class="nav-links">
+      <li><a href="#tentang-kafe">Tentang</a></li>
+      <li><a href="#menu-unggulan">Menu</a></li>
+      <li><a href="#testimoni-pelanggan">Ulasan</a></li>
+      <li><a href="#galeri-foto">Galeri</a></li>
+      <li><a href="#lokasi-dan-jam-buka">Lokasi</a></li>
+      <li><a href="#ajakan-bergabung">Kontak</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#tentang-kafe" onclick="closeMobileMenu()">Tentang</a>
+    <a href="#menu-unggulan" onclick="closeMobileMenu()">Menu</a>
+    <a href="#testimoni-pelanggan" onclick="closeMobileMenu()">Ulasan</a>
+    <a href="#galeri-foto" onclick="closeMobileMenu()">Galeri</a>
+    <a href="#lokasi-dan-jam-buka" onclick="closeMobileMenu()">Lokasi</a>
+    <a href="#ajakan-bergabung" onclick="closeMobileMenu()">Kontak</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-badge-img">📸 Gambar bisnis Anda di sini</div>
+    <div class="hero-content">
+      <h1>Kafe Lokal Favorit di Bali</h1>
+      <p>Rasakan kopi Bali dan suasana santai di Another Fcking Cafe.</p>
+      <div class="hero-btns">
+        <a href="#ajakan-bergabung" class="btn-primary">Pesan Sekarang</a>
+        <a href="#menu-unggulan" class="btn-secondary">Lihat Menu</a>
+      </div>
+      <button class="hero-purchase-link" onclick="window.showModal()">✨ Website ini tersedia untuk dibeli</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tentang-kafe">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in-obs">
+        <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Another Fcking Cafe suasana kafe" loading="lazy" />
+        <span class="about-img-badge">📸 Gambar bisnis Anda di sini</span>
+      </div>
+      <div class="about-text fade-in-obs">
+        <div class="section-label">Tentang Kami</div>
+        <h2 class="section-title">Tentang Another Fcking Cafe</h2>
+        <p class="section-body">Another Fcking Cafe adalah tempat yang sempurna untuk menikmati kopi Bali dan hidangan organik. Dengan suasana yang santai, cozy, dan trendy, kafe ini cocok untuk keluarga, mahasiswa, dan wisatawan. Kami menawarkan berbagai pilihan makanan sehat, vegan, dan vegetarian, serta kopi dan teh yang luar biasa. Nikmati sarapan, brunch, atau dessert dengan layanan meja yang ramah. Kami juga menyediakan Wi-Fi dan tempat duduk yang nyaman untuk bekerja atau bersantai.</p>
+        <div class="rating-badge">
+          <span class="stars">★★★★★</span>
+          <span>4.9</span>
+          <span class="count">(356 ulasan)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu-unggulan">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div class="section-label fade-in-obs">Menu Kami</div>
+      <h2 class="section-title fade-in-obs">Menu Unggulan Kami</h2>
+      <div class="menu-grid">
+        <div class="menu-card fade-in-obs">
+          <div class="menu-card-icon">🥤</div>
+          <h3>Smoothie</h3>
+          <p>Minuman sehat yang menyegarkan untuk memulai hari Anda.</p>
+        </div>
+        <div class="menu-card fade-in-obs">
+          <div class="menu-card-icon">🥑</div>
+          <h3>Croissant Alpukat dengan Jamur</h3>
+          <p>Sarapan lezat yang memadukan rasa alpukat dan jamur.</p>
+        </div>
+        <div class="menu-card fade-in-obs">
+          <div class="menu-card-icon">☕</div>
+          <h3>Kopi Bali</h3>
+          <p>Nikmati cita rasa kopi Bali yang autentik dan memikat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="testimoni-pelanggan">
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="section-label fade-in-obs">Ulasan Pelanggan</div>
+      <h2 class="section-title fade-in-obs">Apa Kata Pelanggan Kami</h2>
+      <div class="reviews-grid">
+        <div class="review-card fade-in-obs">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Kami pergi ke sana untuk sarapan dan memesan smoothie serta croissant alpukat dengan jamur.
+
+Rasanya enak sekali!</p>
+          <div class="review-author">— frida</div>
+        </div>
+        <div class="review-card fade-in-obs">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Kopinya enak, stafnya sangat ramah. Tidak bisa meminta lebih lagi ⭐️⭐️⭐️⭐️⭐️</p>
+          <div class="review-author">— Dan DeLasOlas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galeri-foto">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div class="section-label fade-in-obs">Foto Kami</div>
+      <h2 class="section-title fade-in-obs">Galeri Foto</h2>
+      <p class="gallery-caption fade-in-obs">Lihat suasana dan hidangan lezat kami di Another Fcking Cafe.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in-obs">
+          <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Another Fcking Cafe galeri 1" loading="lazy" />
+          <span class="gallery-item-badge">📸 Gambar bisnis Anda di sini</span>
+        </div>
+        <div class="gallery-item fade-in-obs">
+          <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Another Fcking Cafe galeri 2" loading="lazy" />
+          <span class="gallery-item-badge">📸 Gambar bisnis Anda di sini</span>
+        </div>
+        <div class="gallery-item fade-in-obs">
+          <img src="https://26563919.fs1.hubspotusercontent-eu1.net/hubfs/26563919/default_image.png" alt="Another Fcking Cafe galeri 3" loading="lazy" />
+          <span class="gallery-item-badge">📸 Gambar bisnis Anda di sini</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS & LOCATION -->
+  <section id="lokasi-dan-jam-buka">
+    <div class="hours-location-grid">
+      <div class="fade-in-obs">
+        <div class="section-label">Jam Buka</div>
+        <h2 class="section-title">Lokasi dan Jam Buka</h2>
+        <table class="hours-table">
+          <tbody id="hours-tbody">
+            <tr><td>Senin</td><td>7AM – 6PM</td></tr>
+            <tr><td>Selasa</td><td>7AM – 6PM</td></tr>
+            <tr><td>Rabu</td><td>7AM – 6PM</td></tr>
+            <tr><td>Kamis</td><td>7AM – 6PM</td></tr>
+            <tr><td>Jumat</td><td>7AM – 6PM</td></tr>
+            <tr><td>Sabtu</td><td>7AM – 6PM</td></tr>
+            <tr><td>Minggu</td><td>7AM – 6PM</td></tr>
+          </tbody>
+        </table>
+        <div class="contact-info">
+          <p>📍 <span>Jl. Pantai Pererenan No.12 80351 Badung Regency Indonesia</span></p>
+          <p>📞 <a href="tel:+628226620889">+62 822-6620-8889</a></p>
+          <p>🗺️ <a href="https://maps.google.com/?q=-8.6334357,115.1335838" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+        </div>
+      </div>
+      <div class="map-wrap fade-in-obs">
+        <iframe
+          src="https://maps.google.com/maps?q=-8.6334357,115.1335838&z=16&output=embed"
+          title="Lokasi Another Fcking Cafe"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SIGNALS + CONTACT -->
+  <section id="ajakan-bergabung">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div class="section-label fade-in-obs" style="text-align:center;">Mengapa Kami?</div>
+      <h2 class="section-title fade-in-obs" style="text-align:center;margin:0 auto 40px;">Bergabunglah Bersama Kami</h2>
+      <div class="trust-grid">
+        <div class="trust-card fade-in-obs">
+          <div class="trust-icon">🌿</div>
+          <h4>Bahan Organik</h4>
+          <p>Makanan sehat, vegan, dan vegetarian dari bahan pilihan terbaik.</p>
+        </div>
+        <div class="trust-card fade-in-obs">
+          <div class="trust-icon">☕</div>
+          <h4>Kopi Bali Autentik</h4>
+          <p>Cita rasa kopi Bali yang murni dan memikat setiap tegukan.</p>
+        </div>
+        <div class="trust-card fade-in-obs">
+          <div class="trust-icon">📶</div>
+          <h4>Wi-Fi Gratis</h4>
+          <p>Tempat nyaman untuk bekerja, belajar, atau bersantai.</p>
+        </div>
+        <div class="trust-card fade-in-obs">
+          <div class="trust-icon">😊</div>
+          <h4>Staf Ramah</h4>
+          <p>Layanan meja yang hangat dan penuh perhatian untuk semua tamu.</p>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form-wrap fade-in-obs">
+        <div class="section-label">Kontak</div>
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p class="contact-instruction">Untuk pertanyaan lebih lanjut, silakan hubungi kami melalui telepon atau kunjungi kafe kami.</p>
+        <form id="contact-form" action="#" novalidate>
+          <div class="form-group">
+            <label for="cf-name">Nama Lengkap</label>
+            <input type="text" id="cf-name" name="name" placeholder="Nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="email@contoh.com" required />
+          </div>
+          <div class="form-group">
+            <label for="cf-phone">Nomor Telepon</label>
+            <input type="tel" id="cf-phone" name="phone" placeholder="+62 xxx xxxx xxxx" />
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Pesan</label>
+            <textarea id="cf-message" name="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Another Fcking Cafe</h3>
+        <p>Kafe lokal favorit di Bali. Nikmati kopi Bali autentik dan suasana santai yang tak terlupakan.</p>
+        <div class="footer-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 · 356 ulasan</span>
+        </div>
+      </div>
+      <div class="footer-info">
+        <h4>Informasi</h4>
+        <p>📍 Jl. Pantai Pererenan No.12</p>
+        <p>80351 Badung Regency, Indonesia</p>
+        <a href="tel:+628226620889">📞 +62 822-6620-8889</a>
+        <a href="https://maps.google.com/?q=-8.6334357,115.1335838" target="_blank" rel="noopener">🗺️ Lihat di Google Maps</a>
+      </div>
+      <div class="footer-info">
+        <h4>Jam Buka</h4>
+        <p>Senin – Minggu</p>
+        <p>07:00 – 18:00 WITA</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Another Fcking Cafe · Jl. Pantai Pererenan No.12, Badung, Bali · <a href="tel:+628226620889" style="color:rgba(255,255,255,0.45);text-decoration:none;">+62 822-6620-8889</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HAMBURGER NAV =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ===== MODAL =====
+    window.showModal = function() {
+      document.getElementById('purchase-modal').style.display = 'flex';
+    };
+    function hideModal() {
+      document.getElementById('purchase-modal').style.display = 'none';
+      const b = document.getElementById('modal-cta-buy');
+      b.disabled = false;
+      b.style.opacity = '1';
+    }
+    document.getElementById('purchase-modal').addEventListener('click', function(e) {
+      if (e.target === this) hideModal();
+    });
+
+    // ===== MODAL CTA BUY =====
+    document.getElementById('modal-cta-buy').addEventListener('click', () => {
+      window.open(
+        'https://hook.eu1.make.com/jw5r2h7rgemanpjuplbn6qkvu68eh2dl'
+        + '?event=render_purchase_page'
+        + '&place_id=ChIJPaJMbuo50i0RHNlPmL7WJuM',
+        '_blank'
+      );
+    });
+
+    // ===== CONTACT FORM =====
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.showModal();
+    });
+
+    // ===== COUNTDOWN =====
+    const expiry = 1778558867;
+    function updateCountdown() {
+      const diff = Math.max(0, expiry - Math.floor(Date.now() / 1000));
+      const d = Math.floor(diff / 86400);
+      const h = Math.floor((diff % 86400) / 3600);
+      const m = Math.floor((diff % 3600) / 60);
+      const s = diff % 60;
+      const el = document.getElementById('countdown');
+      if (el) el.textContent =
+        String(d).padStart(2, '0') + 'd ' +
+        String(h).padStart(2, '0') + 'h ' +
+        String(m).padStart(2, '0') + 'm ' +
+        String(s).padStart(2, '0') + 's';
+      setTimeout(updateCountdown, 1000);
+    }
+    updateCountdown();
+
+    // ===== SCROLL FADE-IN =====
+    const fadeEls = document.querySelectorAll('.fade-in-obs');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ===== HIGHLIGHT TODAY =====
+    (function() {
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const today = days[new Date().getDay()];
+      const idMap = {
+        'Monday': 0, 'Tuesday': 1, 'Wednesday': 2,
+        'Thursday': 3, 'Friday': 4, 'Saturday': 5, 'Sunday': 6
+      };
+      const tbody = document.getElementById('hours-tbody');
+      if (tbody) {
+        const rows = tbody.querySelectorAll('tr');
+        const idx = idMap[today];
+        if (rows[idx]) rows[idx].classList.add('today-row');
+      }
+    })();
+  </script>
+
+  <!-- TRACKING SCRIPT -->
+  <script>
+    (function(){
+      const sid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+        (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+      function track(t) {
+        try {
+          fetch('https://hook.eu1.make.com/gon2a3yj5xjuidxlvh8i8zxno0qo54qn', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              place_id: 'ChIJPaJMbuo50i0RHNlPmL7WJuM',
+              event_type: t,
+              session_id: sid,
+              timestamp: Math.floor(Date.now() / 1000),
+              referrer: document.referrer || 'direct',
+              user_agent: navigator.userAgent,
+              language: navigator.language
+            })
+          });
+        } catch(e) {}
+      }
+      track('visit');
+      const orig = window.showModal;
+      if (typeof orig === 'function') {
+        window.showModal = function() {
+          track('modal_open');
+          orig.apply(this, arguments);
+        };
+      } else {
+        const m = document.getElementById('purchase-modal');
+        if (m) new MutationObserver(ms => ms.forEach(mu => {
+          if (mu.attributeName === 'style' && m.style.display === 'flex') track('modal_open');
+        })).observe(m, { attributes: true });
+      }
+    })();
+  </script>
+</body>
+</html>
